@@ -1,0 +1,48 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias frontend
+        run: npm install
+        working-directory: frontend
+
+      - name: Compilar frontend
+        run: npm run build
+        working-directory: frontend
+
+      - name: Copiar frontend compilado al backend
+        run: cp -r frontend/dist/* backend/src/main/resources/static/
+
+      - name: Configurar JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Ejecutar pruebas del backend
+        run: mvn test
+        working-directory: backend
+
+      - name: Compilar backend
+        run: mvn clean package
+        working-directory: backend
+
+      - name: Construir imagen Docker (opcional)
+        run: docker build -t mantenimiento-urbano-backend .
