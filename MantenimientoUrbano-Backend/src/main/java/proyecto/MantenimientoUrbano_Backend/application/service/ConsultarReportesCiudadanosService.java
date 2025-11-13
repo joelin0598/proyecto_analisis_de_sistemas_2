@@ -2,8 +2,8 @@ package proyecto.MantenimientoUrbano_Backend.application.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import proyecto.MantenimientoUrbano_Backend.infrastructure.client.ParticipacionCiudadanaRestAdapter;
-import proyecto.MantenimientoUrbano_Backend.infrastructure.client.dto.ReporteCiudadanoDTO;
+import proyecto.MantenimientoUrbano_Backend.infrastructure.persistence.adapter.out.client.ParticipacionRestAdapter;
+import proyecto.MantenimientoUrbano_Backend.application.dto.ReporteCiudadanoDTO;
 
 import java.util.List;
 
@@ -11,7 +11,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ConsultarReportesCiudadanosService {
 
-    private final ParticipacionCiudadanaRestAdapter adapter;
+    private final ParticipacionRestAdapter adapter;
 
     public List<ReporteCiudadanoDTO> listarReportesAprobados() {
         return adapter.obtenerReportesAprobados();

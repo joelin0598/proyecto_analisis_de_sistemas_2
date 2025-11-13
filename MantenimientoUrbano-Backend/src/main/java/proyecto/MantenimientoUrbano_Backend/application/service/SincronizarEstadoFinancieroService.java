@@ -5,8 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoFinanciamiento;
 import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudMantenimiento;
-import proyecto.MantenimientoUrbano_Backend.domain.port.PortalFinanzas;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.PortalFinanzas;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 @Service
 @RequiredArgsConstructor

@@ -1,10 +1,12 @@
 package proyecto.MantenimientoUrbano_Backend.application.test;
 
 import org.junit.jupiter.api.Test;
+import proyecto.MantenimientoUrbano_Backend.application.dto.SolicitudFinanciamientoRequest;
+import proyecto.MantenimientoUrbano_Backend.application.dto.SolicitudFinanciamientoResponse;
 import proyecto.MantenimientoUrbano_Backend.application.service.SolicitarFinanciamientoService;
 import proyecto.MantenimientoUrbano_Backend.domain.model.*;
-import proyecto.MantenimientoUrbano_Backend.domain.port.PortalFinanzas;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.PortalFinanzas;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

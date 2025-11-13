@@ -8,7 +8,7 @@ import proyecto.MantenimientoUrbano_Backend.application.service.ProgramarSolicit
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoFinanciamiento;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoSolicitud;
 import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudMantenimiento;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 import java.time.LocalDate;
 import java.util.List;

@@ -1,10 +1,23 @@
 // Tipos para las entidades del sistema
 
 // Enums que reflejan los del backend
-export type EstadoSolicitud = 'PENDIENTE' | 'PROGRAMADA' | 'EN_PROGRESO' | 'FINALIZADA' | 'CANCELADA';
-export type Prioridad = 'BAJA' | 'MEDIA' | 'ALTA';
-export type EstadoFinanciamiento = 'APROBADO' | 'RECHAZADO' | 'PENDIENTE' | 'EN_ESPERA_FINANCIAMIENTO' | 'FINANCIADA';
-export type FuenteSolicitud = 'CIUDADANO' | 'PARTICIPACION_CIUDADANA' | 'INTERNO';
+export type EstadoSolicitud =
+  | "PENDIENTE"
+  | "PROGRAMADA"
+  | "EN_PROGRESO"
+  | "FINALIZADA"
+  | "CANCELADA";
+export type Prioridad = "BAJA" | "MEDIA" | "ALTA";
+export type EstadoFinanciamiento =
+  | "APROBADO"
+  | "RECHAZADO"
+  | "PENDIENTE"
+  | "EN_ESPERA_FINANCIAMIENTO"
+  | "FINANCIADA";
+export type FuenteSolicitud =
+  | "CIUDADANO"
+  | "PARTICIPACION_CIUDADANA"
+  | "INTERNO";
 
 // Tipos para la respuesta de la API (coincide exactamente con el backend)
 export interface ApiRequest {
@@ -40,7 +53,6 @@ export interface Request {
   scheduledDate: string | null;
   assignedCrew: string | null;
   assignedResources: string[] | null;
-  
 }
 
 export interface Stats {

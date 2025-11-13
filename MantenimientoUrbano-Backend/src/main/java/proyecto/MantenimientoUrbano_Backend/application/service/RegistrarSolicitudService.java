@@ -8,9 +8,7 @@ import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoFinanciamiento;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoSolicitud;
 import proyecto.MantenimientoUrbano_Backend.domain.model.Prioridad;
 import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudMantenimiento;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
-
-import java.util.ArrayList;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 @Service
 @RequiredArgsConstructor

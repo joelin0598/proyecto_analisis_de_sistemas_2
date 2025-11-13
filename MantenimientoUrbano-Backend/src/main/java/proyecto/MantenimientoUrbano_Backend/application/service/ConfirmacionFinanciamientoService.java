@@ -1,12 +1,11 @@
 package proyecto.MantenimientoUrbano_Backend.application.service;
 
-import io.swagger.v3.oas.annotations.servers.Server;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import proyecto.MantenimientoUrbano_Backend.domain.model.ConfirmacionFinanzasEvent;
+import proyecto.MantenimientoUrbano_Backend.application.dto.ConfirmacionFinanzasEvent;
 import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudMantenimiento;
-import proyecto.MantenimientoUrbano_Backend.domain.port.ManejadorEventosFinanzas;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.out.ManejadorEventosFinanzas;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 @Service
 @RequiredArgsConstructor

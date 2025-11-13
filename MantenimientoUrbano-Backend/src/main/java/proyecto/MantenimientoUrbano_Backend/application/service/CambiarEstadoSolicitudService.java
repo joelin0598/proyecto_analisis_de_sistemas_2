@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import proyecto.MantenimientoUrbano_Backend.application.usecase.CambiarEstadoSolicitudUseCase;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoSolicitud;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 import java.util.List;
 

@@ -7,7 +7,7 @@ import proyecto.MantenimientoUrbano_Backend.application.usecase.NotificarCambioE
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoFinanciamiento;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoSolicitud;
 import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudMantenimiento;
-import proyecto.MantenimientoUrbano_Backend.domain.port.ParticipacionGateway;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.PortalParticipacion;
 
 import java.time.LocalDate;
 import java.util.Set;
@@ -16,7 +16,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class NotificarCambioEstadoService implements NotificarCambioEstadoUseCase {
 
-    private final ParticipacionGateway gateway;
+    private final PortalParticipacion gateway;
 
     private static final Set<EstadoSolicitud> ESTADOS_OPERATIVOS_NOTIFICABLES = Set.of(
             EstadoSolicitud.PROGRAMADA,

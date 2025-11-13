@@ -2,10 +2,12 @@ package proyecto.MantenimientoUrbano_Backend.application.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import proyecto.MantenimientoUrbano_Backend.application.dto.SolicitudFinanciamientoRequest;
+import proyecto.MantenimientoUrbano_Backend.application.dto.SolicitudFinanciamientoResponse;
 import proyecto.MantenimientoUrbano_Backend.application.usecase.SolicitarFinanciamientoUseCase;
 import proyecto.MantenimientoUrbano_Backend.domain.model.*;
-import proyecto.MantenimientoUrbano_Backend.domain.port.PortalFinanzas;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.PortalFinanzas;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 @Service
 @RequiredArgsConstructor

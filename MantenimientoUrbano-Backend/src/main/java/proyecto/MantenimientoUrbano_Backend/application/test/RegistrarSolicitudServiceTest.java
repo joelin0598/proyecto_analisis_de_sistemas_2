@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import proyecto.MantenimientoUrbano_Backend.application.dto.RegistrarSolicitudRequest;
 import proyecto.MantenimientoUrbano_Backend.application.service.RegistrarSolicitudService;
 import proyecto.MantenimientoUrbano_Backend.domain.model.*;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 import java.time.LocalDate;
 

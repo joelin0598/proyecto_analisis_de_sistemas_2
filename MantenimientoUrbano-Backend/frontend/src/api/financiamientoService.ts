@@ -21,11 +21,11 @@ export const financiamientoService = {
     body: SolicitudFinanciamientoBody
   ) {
     console.log("Enviando solicitud de financiamiento:", {
-      url: `/mantenimiento/solicitudes/${idSolicitud}/financiamiento`,
+      url: `/api/mantenimiento/solicitudes/${idSolicitud}/financiamiento`,
       body,
     });
     const response = await apiClient.post(
-      `/mantenimiento/solicitudes/${idSolicitud}/financiamiento`,
+      `/api/mantenimiento/solicitudes/${idSolicitud}/financiamiento`,
       body
     );
     return response.data;
@@ -35,7 +35,7 @@ export const financiamientoService = {
     idSolicitud: number,
     payload: FinancingRequestPayload
   ) {
-    const url = `/mantenimiento/solicitudes/${idSolicitud}/financiamiento`;
+    const url = `/api/mantenimiento/solicitudes/${idSolicitud}/financiamiento`;
     try {
       console.log(
         "Enviando payload avanzado de financiamiento:",
@@ -56,41 +56,13 @@ export const financiamientoService = {
   },
 
   async getAllFinancingRequests() {
-    const preferred = "/mantenimiento/solicitud/financiamiento/todas";
-    const fallback = "/mantenimiento/solicitudes/financiamiento/todas";
-
-    try {
-      const response = await apiClient.get(preferred);
-      console.debug(`GET ${preferred} response:`, {
-        status: response.status,
-        data: response.data,
-      });
-      console.info(`Usando ruta preferida:   ${preferred}`);
-      return response.data;
-    } catch (err: any) {
-      const status = err?.response?.status;
-      console.warn(`GET ${preferred} falló con status ${status ?? "N/A"}`);
-      if (status === 404) {
-        try {
-          const response2 = await apiClient.get(fallback);
-          console.debug(`GET ${fallback} response:`, {
-            status: response2.status,
-            data: response2.data,
-          });
-          console.info(`Usando ruta fallback: ${fallback}`);
-          return response2.data;
-        } catch (err2) {
-          console.error(`GET ${fallback} también falló:`, err2);
-          throw err2;
-        }
-      }
-      console.error(`Error al obtener solicitudes desde ${preferred}:`, err);
-      throw err;
-    }
+    const url = "/api/mantenimiento/solicitudes/financiamiento/todas";
+    const response = await apiClient.get(url);
+    console.debug(`GET ${url} response:`, response.data);
+    return response.data;
   },
-
   async sincronizarEstadoFinanciero(idSolicitud: number) {
-    const url = `/mantenimiento/solicitudes/${idSolicitud}/sincronizar-financiamiento`;
+    const url = `/api/mantenimiento/solicitudes/${idSolicitud}/sincronizar-financiamiento`;
     try {
       const response = await apiClient.put(url);
       console.info(

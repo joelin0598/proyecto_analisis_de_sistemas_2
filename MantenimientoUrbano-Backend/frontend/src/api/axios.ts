@@ -1,49 +1,42 @@
-import axios from 'axios';
+import axios from "axios";
 
-// Configuración base de Axios
+// ✅ Cliente Axios configurado con JWT y manejo de errores global
 const apiClient = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api',
-    timeout: 1000000,
-    headers: {
-        'Content-Type': 'application/json',
-    },
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080",
+  timeout: 30000,
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
-// Interceptor para agregar el token JWT a todas las peticiones
+// 🔐 Interceptor para incluir el token JWT en cada request
 apiClient.interceptors.request.use(
   (config) => {
-    // Obtener el token del localStorage
-    const token = localStorage.getItem('authToken');
-    
+    const token = localStorage.getItem("authToken");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-    
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-// Interceptor para manejar errores globalmente
+// 🚨 Interceptor global de errores (manejo de expiración de token)
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Si el error es 401 (No autorizado), redirigir al login
     if (error.response?.status === 401) {
-      // Limpiar el localStorage
-      localStorage.removeItem('authToken');
-      localStorage.removeItem('userData');
-      localStorage.removeItem('refreshToken');
-      
-      // Redirigir al login solo si no estamos ya en esa ruta
-      if (window.location.pathname !== '/login' && window.location.pathname !== '/') {
-        window.location.href = '/login';
+      localStorage.removeItem("authToken");
+      localStorage.removeItem("userData");
+      localStorage.removeItem("refreshToken");
+
+      // Evita redirecciones infinitas
+      if (!["/login", "/"].includes(window.location.pathname)) {
+        window.location.href = "/login";
       }
     }
-    
-    console.error('Error en la petición:', error);
+
+    console.error("Error en la petición:", error);
     return Promise.reject(error);
   }
 );

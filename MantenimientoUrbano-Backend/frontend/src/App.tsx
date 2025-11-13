@@ -12,22 +12,17 @@ import { authService } from "./api/authService";
 import "./App.css";
 
 function App() {
-  // Verificar si hay sesión guardada usando el authService
-  const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    return authService.isAuthenticated();
-  });
+  const [isLoggedIn, setIsLoggedIn] = useState(() =>
+    authService.isAuthenticated()
+  );
 
   const handleLogin = () => {
-    console.log("Login successful");
     setIsLoggedIn(true);
   };
 
-  // Verificar autenticación al cargar la app y escuchar cambios en el storage
   useEffect(() => {
-    // Verificar estado inicial
     setIsLoggedIn(authService.isAuthenticated());
 
-    // Escuchar cambios en localStorage (para sincronizar logout entre tabs)
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === "authToken") {
         setIsLoggedIn(authService.isAuthenticated());
@@ -35,17 +30,12 @@ function App() {
     };
 
     window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
+    return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
 
   return (
     <div className="App">
-      {/* Toast Container Global */}
       <Toaster position="top-right" />
-
       <Routes>
         <Route
           path="/"

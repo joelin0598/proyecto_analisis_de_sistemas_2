@@ -5,11 +5,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import proyecto.MantenimientoUrbano_Backend.application.service.ConfirmacionFinanciamientoService;
-import proyecto.MantenimientoUrbano_Backend.domain.model.ConfirmacionFinanzasEvent;
+import proyecto.MantenimientoUrbano_Backend.application.dto.ConfirmacionFinanzasEvent;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoFinanciamiento;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoSolicitud;
 import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudMantenimiento;
-import proyecto.MantenimientoUrbano_Backend.domain.port.SolicitudRepository;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.SolicitudRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

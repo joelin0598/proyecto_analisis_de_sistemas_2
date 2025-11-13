@@ -1,7 +1,7 @@
-import { Search, LogOut, ChevronDown } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
-import { authService } from '../api/authService';
-import toast from 'react-hot-toast';
+import { Search, LogOut, ChevronDown } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { authService } from "../api/authService";
+import toast from "react-hot-toast";
 
 interface HeaderProps {
   title: string;
@@ -11,12 +11,12 @@ interface HeaderProps {
   username?: string;
 }
 
-export default function Header({ 
-  title, 
-  searchTerm = '', 
-  onSearchChange, 
+export default function Header({
+  title,
+  searchTerm = "",
+  onSearchChange,
   showSearch = true,
-  username = 'Usuario'
+  username = "Usuario",
 }: HeaderProps) {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -29,22 +29,24 @@ export default function Header({
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
   const handleLogout = () => {
     authService.logout();
-    toast.success('Sesión cerrada correctamente');
+    toast.success("Sesión cerrada correctamente");
     // Forzar recarga de la página para actualizar el estado de autenticación
-    window.location.href = '/login';
+    window.location.href = "/login";
   };
 
   // Obtener el nombre de usuario del authService si está disponible
   const currentUser = authService.getUser();
-  const displayUsername = currentUser?.username || username;
+  const displayUsername = currentUser
+    ? `${currentUser.firstName} ${currentUser.lastName}`.trim()
+    : username;
 
   return (
     <header className="bg-green-300 shadow-sm sticky top-0 z-40">
@@ -60,10 +62,13 @@ export default function Header({
                 onChange={(e) => onSearchChange(e.target.value)}
                 className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none w-64"
               />
-              <Search className="absolute left-3 top-2.5 text-gray-400" size={20} />
+              <Search
+                className="absolute left-3 top-2.5 text-gray-400"
+                size={20}
+              />
             </div>
           )}
-          
+
           {/* Menú de usuario con dropdown */}
           <div className="relative" ref={menuRef}>
             <button
@@ -72,12 +77,18 @@ export default function Header({
               title="Click para abrir menú de usuario"
             >
               <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
-                <span className="text-gray-700 font-semibold">{displayUsername.charAt(0).toUpperCase()}</span>
+                <span className="text-gray-700 font-semibold">
+                  {displayUsername.charAt(0).toUpperCase()}
+                </span>
               </div>
-              <span className="text-gray-700 font-medium">{displayUsername}</span>
-              <ChevronDown 
-                size={20} 
-                className={`text-gray-700 transition-transform ${showUserMenu ? 'rotate-180' : ''}`}
+              <span className="text-gray-700 font-medium">
+                {displayUsername}
+              </span>
+              <ChevronDown
+                size={20}
+                className={`text-gray-700 transition-transform ${
+                  showUserMenu ? "rotate-180" : ""
+                }`}
               />
             </button>
 
@@ -86,9 +97,11 @@ export default function Header({
               <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 border border-gray-200 z-50">
                 <div className="px-4 py-2 border-b border-gray-200">
                   <p className="text-sm text-gray-500">Sesión activa</p>
-                  <p className="text-sm font-medium text-gray-800">{displayUsername}</p>
+                  <p className="text-sm font-medium text-gray-800">
+                    {displayUsername}
+                  </p>
                 </div>
-                
+
                 <button
                   onClick={handleLogout}
                   className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 transition font-medium"

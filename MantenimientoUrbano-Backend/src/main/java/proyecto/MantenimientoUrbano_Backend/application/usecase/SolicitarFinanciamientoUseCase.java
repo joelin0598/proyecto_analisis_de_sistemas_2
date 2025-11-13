@@ -1,7 +1,7 @@
 package proyecto.MantenimientoUrbano_Backend.application.usecase;
 
-import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudFinanciamientoRequest;
-import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudFinanciamientoResponse;
+import proyecto.MantenimientoUrbano_Backend.application.dto.SolicitudFinanciamientoRequest;
+import proyecto.MantenimientoUrbano_Backend.application.dto.SolicitudFinanciamientoResponse;
 
 public interface SolicitarFinanciamientoUseCase {
     SolicitudFinanciamientoResponse solicitarFinanciamiento(SolicitudFinanciamientoRequest request, Long solicitudId);

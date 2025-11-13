@@ -6,18 +6,18 @@ import org.mockito.Mockito;
 import proyecto.MantenimientoUrbano_Backend.application.service.NotificarCambioEstadoService;
 import proyecto.MantenimientoUrbano_Backend.domain.model.EstadoSolicitud;
 import proyecto.MantenimientoUrbano_Backend.domain.model.SolicitudMantenimiento;
-import proyecto.MantenimientoUrbano_Backend.domain.port.ParticipacionGateway;
+import proyecto.MantenimientoUrbano_Backend.domain.port.services.PortalParticipacion;
 
 import static org.mockito.Mockito.*;
 
 public class NotificarCambioEstadoServiceTest {
 
-    private ParticipacionGateway mockGateway;
+    private PortalParticipacion mockGateway;
     private NotificarCambioEstadoService service;
 
     @BeforeEach
     void setUp() {
-        mockGateway = Mockito.mock(ParticipacionGateway.class);
+        mockGateway = Mockito.mock(PortalParticipacion.class);
         service = new NotificarCambioEstadoService(mockGateway);
     }
 
